@@ -1,11 +1,15 @@
 <?php
+
 session_start();  // Always first!
 require_once 'config.php'; 
 
+session_start();
+
 if (!isset($_SESSION['user_id'])) { 
-    header("Location: auth/login.php"); 
+    header("Location: index.php"); 
     exit(); 
 }
+
 $uid = (int)$_SESSION['user_id'];  // Cast to integer
 
 if (isset($_POST['save'])) {
