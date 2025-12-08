@@ -13,4 +13,4 @@ CREATE TABLE IF NOT EXISTS users (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
-INSERT INTO users (name, email, country, password, role) VALUES ('John Doe', 'john@example.com', 'USA', 'hashed_password_here', 'user');
+INSERT INTO users (name, email, country, password, role) VALUES ('admin', 'admin@mail.com', 'BD', 'admin123', 'admin');

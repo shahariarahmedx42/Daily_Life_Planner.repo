@@ -17,7 +17,134 @@ if (isset($_GET['del'])) {
 ?>
 <!DOCTYPE html>
 <html>
-<head><title>Daily Task</title><link rel="stylesheet" href="style.css"></head>
+<head><title>Daily Task</title>
+<style>
+    /* --- General Body and Layout --- */
+body {
+    font-family: 'Verdana', sans-serif;
+    background-color: #f7f9fc; /* Very light blue-gray background */
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 750px; /* Good size for a task list */
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #3f51b5; /* Deep Indigo primary color */
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #e8eaf6;
+}
+
+h3 {
+    color: #555;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+/* --- Form Styling --- */
+form {
+    display: flex;
+    flex-wrap: wrap; /* Allows components to wrap on small screens */
+    gap: 15px;
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 1px solid #c5cae9; /* Light Indigo border */
+    border-radius: 8px;
+    background-color: #f0f4ff; /* Very light blue background for the form */
+    align-items: center;
+}
+
+textarea[name="task"] {
+    flex-grow: 1; /* Allows the text area to take up most of the space */
+    padding: 12px;
+    border: 1px solid #9fa8da;
+    border-radius: 5px;
+    min-height: 60px;
+    resize: vertical;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+input[type="date"] {
+    padding: 12px;
+    border: 1px solid #9fa8da;
+    border-radius: 5px;
+    font-size: 16px;
+    width: 150px; /* Fixed width for date input */
+    box-sizing: border-box;
+}
+
+button[name="save"] {
+    padding: 12px 20px;
+    background-color: #4CAF50; /* Green for Save */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+button[name="save"]:hover {
+    background-color: #43a047;
+}
+
+/* --- Table Styling --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+table th, table td {
+    padding: 15px;
+    text-align: left;
+    border: 1px solid #e0e0e0;
+}
+
+table th {
+    background-color: #3f51b5;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+table tr:nth-child(even) {
+    background-color: #f8f8f8; /* Zebra-striping */
+}
+
+table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Action Link Styling (Delete) */
+table td a {
+    color: #f44336; /* Bright Red for Delete */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+table td a:hover {
+    text-decoration: underline;
+    color: #e53935;
+}
+</style>
+</head>
 <body>
     <div class="container">
 <h2>Daily Task</h2>

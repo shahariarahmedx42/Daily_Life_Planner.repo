@@ -1,59 +1,108 @@
 body {
     margin: 0;
     padding: 0;
-    font-family: Arial;
-    background: #f5f5f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Updated font for modern look */
+    background: #eef1f6; /* Very light, professional background (Soft Blue/Gray) */
+    color: #333; /* Dark gray for better readability */
 }
 
 .container {
     width: 90%;
+    max-width: 1200px; /* Added max-width for large screens */
     margin: auto;
-    padding-top: 30px;
+    padding-top: 40px;
+    padding-bottom: 40px;
 }
 
-
+/* --- Dashboard Cards (Cards) --- */
 .cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive grid change */
     gap: 20px;
 }
 
 .card {
-    background: white;
-    padding: 20px;
+    /* Primary Accent Color (Deep Teal/Ocean Blue) */
+    background: #00796B; 
+    color: white; /* Text color inside the card */
+    padding: 25px;
     border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px); /* Subtle lift effect on hover */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
 }
 
 .card a {
     text-decoration: none;
     font-weight: bold;
+    color: #B2DFDB; /* Light contrast color for link inside the card */
 }
 
+/* --- Logout Button --- */
 .logout-btn {
-    background: red;
-    padding: 10px 20px;
+    /* Action/Alert Color (Medium Crimson Red) */
+    background: #D32F2F;
+    padding: 12px 25px;
     color: white;
     text-decoration: none;
     border-radius: 5px;
+    font-weight: bold;
+    display: inline-block; /* Essential for padding/margin on anchor tags */
+    transition: background 0.3s ease;
 }
 
+.logout-btn:hover {
+    background: #C62828;
+}
+
+/* --- Login Box (Forms) --- */
 .login-box {
-    width: 350px;
-    margin: 80px auto;
+    width: 380px; /* Slightly wider for better spacing */
+    margin: 100px auto;
     background: white;
-    padding: 30px;
-    border-radius: 8px;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15); /* More prominent shadow for focus */
 }
 
 input, button {
     width: 100%;
     padding: 12px;
-    margin: 6px 0;
+    margin: 8px 0; /* Increased margin */
     border-radius: 5px;
+    box-sizing: border-box; /* Ensures padding doesn't affect total width */
+    border: 1px solid #ccc;
+    font-size: 16px;
 }
 
+/* Specific styling for the submit button */
+button {
+    /* Secondary Action Color (Warm Orange/Amber) */
+    background: #FFB300; 
+    color: #333;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #FFA000;
+}
+
+/* --- Error Messages --- */
 .error {
-    color: red;
-    margin-bottom: 10px;
+    /* Use a softer, official error red */
+    color: #E53935;
+    background: #FFEBEE; /* Very light red background for visibility */
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #E53935;
+    text-align: center;
 }

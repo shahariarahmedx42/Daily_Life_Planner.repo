@@ -32,16 +32,18 @@ CREATE TABLE mess_meal (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT,
     meal VARCHAR(255),
-    cost DOUBLE,
+    bazar_cost DOUBLE,
     date DATE
 );
 
 CREATE TABLE pdf_files (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT,
-    file_name VARCHAR(255),
-    file_path VARCHAR(255),
-    uploaded_on DATETIME
+    user_id INT NOT NULL,
+    file_name VARCHAR(255) NOT NULL,
+    file_path VARCHAR(500) NOT NULL,
+    uploaded_on DATETIME NOT NULL,
+    share_token VARCHAR(32) NOT NULL UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE routine (

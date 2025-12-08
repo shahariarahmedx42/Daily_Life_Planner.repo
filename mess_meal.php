@@ -75,7 +75,128 @@ if (isset($_GET['del'])) {
 <html>
 <head>
     <title>Mess Meal</title>
-    <link rel="stylesheet" href="style.css">
+    <style>body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6; /* Light, calming background */
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px; /* Constrain width for better readability */
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+}
+
+h2, h3 {
+    text-align: center;
+    color: #007bff; /* Primary color for headings */
+    margin-bottom: 25px;
+}
+
+/* --- Form Styling --- */
+form {
+    display: flex;
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+    gap: 10px;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="date"] {
+    flex-grow: 1; /* Allows inputs to take up available space */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+    min-width: 120px;
+}
+
+form button[type="submit"] {
+    padding: 10px 15px;
+    background-color: #28a745; /* Green for 'Add' action */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+form button[type="submit"]:hover {
+    background-color: #218838;
+}
+
+/* --- Table Styling --- */
+table {
+    width: 100%;
+    border-collapse: collapse; /* Removes double borders */
+    margin-top: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+table th {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+table tr:nth-child(even) {
+    background-color: #f8f8f8; /* Zebra-striping for readability */
+}
+
+table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Total row styling */
+table tr:last-child td {
+    border-top: 2px solid #007bff;
+    font-size: 1.1em;
+    background-color: #eaf3ff;
+}
+
+/* Action Link Styling */
+.delete-link {
+    color: #dc3545; /* Red for 'Delete' action */
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.delete-link:hover {
+    color: #c82333;
+    text-decoration: underline;
+}
+
+/* No records message */
+p {
+    text-align: center;
+    padding: 20px;
+    background-color: #fff3cd;
+    border: 1px solid #ffeeba;
+    color: #856404;
+    border-radius: 5px;
+}</style>
 </head>
 <body>
     <div class="container">

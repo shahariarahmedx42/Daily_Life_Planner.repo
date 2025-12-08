@@ -44,7 +44,187 @@ mysqli_stmt_close($count_stmt);
 <html>
 <head>
     <title>Daily Diary - Planner Dashboard</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- General Body and Layout --- */
+body {
+    font-family: 'Georgia', serif; /* Classic, readable font for a diary */
+    background-color: #fafafa; /* Off-white background like aged paper */
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+    border: 1px solid #ddd;
+}
+
+h2 {
+    text-align: center;
+    color: #4a148c; /* Deep Purple for a sophisticated look */
+    margin-bottom: 30px;
+    border-bottom: 2px dashed #e0e0e0;
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: #6a5acd; /* Medium Purple */
+    margin-top: 40px;
+    margin-bottom: 15px;
+    font-style: italic;
+    font-weight: normal;
+}
+
+/* --- Form Styling --- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 1px solid #f3e5f5; /* Very light purple border */
+    border-radius: 8px;
+    background-color: #fcfcfc;
+}
+
+textarea[name="diary"] {
+    padding: 15px;
+    border: 1px solid #d1c4e9;
+    border-radius: 5px;
+    min-height: 150px;
+    resize: vertical;
+    font-size: 16px;
+    font-family: 'Georgia', serif;
+}
+
+input[type="date"] {
+    padding: 10px;
+    border: 1px solid #d1c4e9;
+    border-radius: 5px;
+    font-size: 16px;
+    width: 100%; /* Take full width */
+    box-sizing: border-box;
+}
+
+.save-btn, .print-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+.save-btn {
+    background-color: #7b1fa2; /* Darker Purple for save action */
+    color: white;
+}
+
+.save-btn:hover {
+    background-color: #6a1b9a;
+}
+
+.print-btn {
+    background-color: #e0e0e0; /* Gray for print action */
+    color: #333;
+    margin-left: 0; /* Align with other form elements if they are stacked */
+}
+
+.print-btn:hover {
+    background-color: #bdbdbd;
+}
+
+/* --- Table Styling --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table th, table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+table th {
+    background-color: #f5f5f5;
+    color: #4a148c;
+    font-weight: bold;
+}
+
+table tr:nth-child(even) {
+    background-color: #fcfcfc;
+}
+
+table tr:hover {
+    background-color: #f9f9f9;
+}
+
+table td:first-child {
+    /* Style for the main diary note content */
+    white-space: pre-wrap; /* Preserves whitespace and wraps long content */
+    font-style: italic;
+    color: #444;
+}
+
+/* Action Link Styling (Delete) */
+.del-btn {
+    color: #d32f2f; /* Red for Delete */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.del-btn:hover {
+    text-decoration: underline;
+    color: #c62828;
+}
+
+/* --- Print Media Query for Clean Printing --- */
+@media print {
+    body {
+        background-color: white;
+        padding: 0;
+    }
+
+    .container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    /* Hide form and action columns when printing */
+    .no-print, 
+    .no-print a,
+    .no-print button,
+    .print-btn {
+        display: none !important;
+    }
+
+    table {
+        border: 1px solid #333;
+    }
+    
+    table th, table td {
+        border: 1px solid #999;
+    }
+    
+    h2, h3 {
+        color: #333 !important;
+        border-bottom: 1px solid #333 !important;
+    }
+}
+    </style>
 </head>
 <body>
     <div class="container">
