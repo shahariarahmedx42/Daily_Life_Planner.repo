@@ -134,7 +134,14 @@ form {
 </style>
 </head>
 <body>
-
+    <!-- Logout Button Right Side -->
+    <div style="text-align:right; margin-top:10px;">
+        <a href="logout.php" class="logout-btn"
+           style="display:inline-block; padding:10px 20px; background:#ff4d4d; color:white;
+                  text-decoration:none; border-radius:6px; font-weight:bold;">
+            Logout
+        </a>
+    </div>
 <h2>Database Manager</h2>
 
 <?php
